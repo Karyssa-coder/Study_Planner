@@ -1,4 +1,7 @@
-﻿namespace Study_Planer
+﻿using Study_Planner;
+using Study_Planner_DL;
+
+namespace Study_Planer
 {
     internal class Study_Planer
     {
@@ -8,13 +11,24 @@
             string add = "";
             int UserChoice;
 
-        // Registered accounts (username, password), like the facultyNumbers list in the PUP system
+            // Registered accounts (username, password), like the facultyNumbers list in the PUP system
+
+            UserRepository users = new UserRepository();
+            if (users.Count == 0)
+            {
+                users.Add(new UserData { Username = "karys", Password = "1234" });
+                users.Add(new UserData { Username = "cellar", Password = "abcd" });
+            }
+
+            TaskRepository tasks = new TaskRepository();
+            Study_Planner_BL bl = new Study_Planner_BL(users, tasks);
 
 
 
-            Dictionary<string, string> accounts = new Dictionary<string, string>();
-            accounts.Add("karys", "1234");
-            accounts.Add("cellar", "abcd");
+
+
+
+
 
             Console.WriteLine("Welcome to Study Planner");
             DisplayLoginOptions();
@@ -27,8 +41,12 @@
             {
                 if (checkLogin == "1")
                 {
-                    username = ProcessLogin(accounts);
+                    username = ProcessLogin(bl);
                     isLoggedIn = username != "";
+                }
+                else if (checkLogin == "2")
+                {
+                    ProcessSignUp(bl);
                 }
                 else
                 {
@@ -42,16 +60,83 @@
                 }
             }
 
-            if (!isLoggedIn)
+
+
+
+
+
+
+            static void DisplayLoginOptions()
             {
-                Console.WriteLine("Thank you for using Study Planner");
-                return;
+                Console.WriteLine("Enter 1 - for Login");
+                Console.WriteLine("Enter 2 - to Sign up");
+                Console.WriteLine("Enter x - to exit");
+                Console.Write("User Input: ");
+            }
+
+            // Returns the username if login succeeds, or "" if it fails
+            static string ProcessLogin(Study_Planner_BL bl)
+            {
+                int attempts = 3;
+
+                while (attempts > 0)
+                {
+                    Console.Write("Enter Username: ");
+                    string user = Console.ReadLine() ?? "";
+
+                    Console.Write("Enter Password: ");
+                    string pass = Console.ReadLine() ?? "";
+
+                    if (bl.IsLoginValid(user, pass))
+                    {
+                        Console.WriteLine("Login successful!\n");
+                        return user.Trim();
+                    }
+
+                    attempts--;
+                    Console.WriteLine("Wrong username or password. Attempts left: " + attempts + "\n");
+                }
+
+                Console.WriteLine("Too many failed attempts.\n");
+                return "";
+            }
+
+            static void ProcessSignUp(Study_Planner_BL bl)
+            {
+                Console.Write("Choose a username: ");
+                string newUser = Console.ReadLine() ?? "";
+
+                Console.Write("Choose a password: ");
+                string newPass = Console.ReadLine() ?? "";
+
+                switch (bl.SignUp(newUser, newPass))
+                {
+                    case SignUpResult.Success:
+                        Console.WriteLine("Account created! You can now log in.\n");
+                        break;
+                    case SignUpResult.EmptyFields:
+                        Console.WriteLine("Username and password cannot be empty.\n");
+                        break;
+                    case SignUpResult.PasswordTooShort:
+                        Console.WriteLine("Password must be at least 4 characters.\n");
+                        break;
+                    case SignUpResult.UsernameTaken:
+                        Console.WriteLine("That username is already taken.\n");
+                        break;
+                }
             }
 
 
 
 
-        //========================================================================================
+
+
+
+
+
+
+
+            //========================================================================================
             Console.WriteLine("===========================");
             Console.WriteLine("Hello " + username + ", welcome to Study Planner! \n");
             Console.WriteLine("What would you like to do?");
@@ -453,11 +538,7 @@
 
             Console.WriteLine("You have been logged out.\n");
         }
-    
-            
 
-
-        
 
 
         //========================================================================================
