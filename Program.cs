@@ -74,6 +74,9 @@ namespace Study_Planer
                 Console.Write("User Input: ");
             }
 
+
+
+
             // Returns the username if login succeeds, or "" if it fails
             static string ProcessLogin(Study_Planner_BL bl)
             {
@@ -100,6 +103,9 @@ namespace Study_Planer
                 Console.WriteLine("Too many failed attempts.\n");
                 return "";
             }
+
+
+
 
             static void ProcessSignUp(Study_Planner_BL bl)
             {
@@ -158,7 +164,7 @@ namespace Study_Planer
                         Console.WriteLine("===========================");
                         Console.WriteLine("Assignment/Homework Task");
                         Console.WriteLine("1. Add Task");
-                        Console.WriteLine("2. Update Task");
+                        Console.WriteLine("2. Edit Task");
                         Console.WriteLine("3. Remove Task");
                         Console.WriteLine("4. View Task");
                         Console.WriteLine("5. Exit");
@@ -182,14 +188,14 @@ namespace Study_Planer
 
                             case 2:
                                 Console.WriteLine("===========================");
-                                Console.WriteLine("UPDATING TASK:");
+                                Console.WriteLine("EDITING TASK:");
                                 Console.WriteLine("Task: ");
                                 Console.WriteLine(a);
 
-                                Console.Write("Enter a Task to Update: ");
+                                Console.Write("Enter a Task to Edit: ");
                                 string old = Console.ReadLine();
 
-                                Console.Write("\nUpdate Task: ");
+                                Console.Write("\nEdit Task: ");
                                 string upd = Console.ReadLine();
                                 a = a.Replace(old, upd);
 
@@ -235,7 +241,7 @@ namespace Study_Planer
                         Console.WriteLine("===========================");
                         Console.WriteLine("Project Task");
                         Console.WriteLine("1. Add Project");
-                        Console.WriteLine("2. Update Project");
+                        Console.WriteLine("2. Edit Project");
                         Console.WriteLine("3. Remove Project");
                         Console.WriteLine("4. View Project");
                         Console.WriteLine("5. Exit");
@@ -259,14 +265,14 @@ namespace Study_Planer
 
                             case 2:
                                 Console.WriteLine("===========================");
-                                Console.WriteLine("UPDATING PROJECT:");
+                                Console.WriteLine("EDITING PROJECT:");
                                 Console.WriteLine("Project: ");
                                 Console.WriteLine(b);
 
-                                Console.Write("Enter a Project to Update: ");
+                                Console.Write("Enter a Project to Edit: ");
                                 string old = Console.ReadLine();
 
-                                Console.Write("\nUpdate Project: ");
+                                Console.Write("\nEdit Project: ");
                                 string upd = Console.ReadLine();
                                 b = b.Replace(old, upd);
 
@@ -311,7 +317,7 @@ namespace Study_Planer
                         Console.WriteLine("===========================");
                         Console.WriteLine("Activity Task");
                         Console.WriteLine("1. Add Activity");
-                        Console.WriteLine("2. Update Activity");
+                        Console.WriteLine("2. Edit Activity");
                         Console.WriteLine("3. Remove Activity");
                         Console.WriteLine("4. View Projects");
                         Console.WriteLine("5. Exit");
@@ -335,14 +341,14 @@ namespace Study_Planer
 
                             case 2:
                                 Console.WriteLine("===========================");
-                                Console.WriteLine("UPDATING ACTIVITY:");
+                                Console.WriteLine("EDITING ACTIVITY:");
                                 Console.WriteLine("Activity: ");
                                 Console.WriteLine(c);
 
-                                Console.Write("Enter a Activity to Update: ");
+                                Console.Write("Enter a Activity to Edit: ");
                                 string old = Console.ReadLine();
 
-                                Console.Write("\nUpdate Activity: ");
+                                Console.Write("\nEdit Activity: ");
                                 string upd = Console.ReadLine();
                                 c = c.Replace(old, upd);
 
@@ -387,7 +393,7 @@ namespace Study_Planer
                         Console.WriteLine("===========================");
                         Console.WriteLine("Exam/Quiz Reviewer");
                         Console.WriteLine("1. Add Reviewer");
-                        Console.WriteLine("2. Update Reviewer");
+                        Console.WriteLine("2. Edit Reviewer");
                         Console.WriteLine("3. Remove Reviewer");
                         Console.WriteLine("4. View Records of Exam/Quiz");
                         Console.WriteLine("5. Exit");
@@ -452,17 +458,17 @@ namespace Study_Planer
 
                             case 2:
                                 Console.WriteLine("===========================");
-                                Console.WriteLine("UPDATING REVIEWER:");
+                                Console.WriteLine("EDITING REVIEWER:");
                                 Console.WriteLine("Quiz Reviewer: ");
                                 Console.WriteLine(d);
 
                                 Console.WriteLine("\nExam Reviewer: ");
                                 Console.WriteLine(e);
 
-                                Console.Write("Enter a Reviewer to Update: ");
+                                Console.Write("Enter a Reviewer to Edit: ");
                                 string old = Console.ReadLine();
 
-                                Console.Write("\nUpdate Reviewer: ");
+                                Console.Write("\nEdit Reviewer: ");
                                 string upd = Console.ReadLine();
                                 d = d.Replace(old, upd);
                                 e = e.Replace(old, upd);
