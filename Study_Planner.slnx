@@ -1,3 +1,7 @@
 <Solution>
+  <Project Path="../StudyPlanner.BLL/StudyPlanner.BLL.csproj" Id="87f675eb-e4f5-489a-af80-831e846e1c4e" />
+  <Project Path="../StudyPlanner.DAL/StudyPlanner.DAL.csproj" Id="95e5b3e0-7a83-4702-a6af-df3f3ea33f63" />
+  <Project Path="../StudyPlanner.Models/StudyPlanner.Models.csproj" Id="527b82cd-da09-4f6e-af0c-7d847f797f96" />
+  <Project Path="../WinForms/WinForms.csproj" Id="d34d7ec9-7498-450f-8bc9-4922f033fdee" />
   <Project Path="Study_Planner.csproj" />
 </Solution>
