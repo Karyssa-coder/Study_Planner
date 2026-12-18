@@ -1,5 +1,6 @@
 using Microsoft.VisualBasic.ApplicationServices;
 using WinForms;
+using WinForms.BLL;
 
 namespace Study_Planner.WinForms
 {
@@ -12,6 +13,9 @@ namespace Study_Planner.WinForms
         static void Main()
         {
             ApplicationConfiguration.Initialize();
+
+            new UserService().SeedDefaultsIfEmpty();
+
             while (true)
             {
                 string user;

@@ -1,11 +1,11 @@
 ﻿namespace WinForms.Models
 {
-
     public class ReviewItem
     {
+        public int Id { get; set; }
         public string Type { get; set; } = "Quiz";
-        public string Topic { get; set; }
-        public string Subject { get; set; }
+        public string Topic { get; set; } = "";
+        public string Subject { get; set; } = "";
         public DateTime Date { get; set; }
         public string Notes { get; set; } = "";
 

@@ -1,3 +1,5 @@
+using Microsoft.VisualBasic.ApplicationServices;
+using WinForms.BLL;
 using WinForms.DAL;
 
 
@@ -5,6 +7,7 @@ namespace WinForms
 {
     public partial class LogIn : Form
     {
+        private readonly UserService _users = new UserService();
         private int attemptsLeft = 3;
 
         // The username that logged in, read by Program.cs
@@ -47,7 +50,7 @@ namespace WinForms
                 return;
             }
 
-            if (UserStore.IsValid(username, password))
+            if (_users.Login(username, password))
             {
                 LoggedInUser = username;
                 DialogResult = DialogResult.OK;

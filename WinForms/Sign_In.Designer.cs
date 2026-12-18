@@ -81,7 +81,6 @@
             txtNewName.Name = "txtNewName";
             txtNewName.Size = new Size(207, 28);
             txtNewName.TabIndex = 3;
-            txtNewName.TextChanged += txtNewName_TextChanged;
             // 
             // txtNewPassword
             // 
@@ -92,7 +91,6 @@
             txtNewPassword.PasswordChar = '*';
             txtNewPassword.Size = new Size(207, 28);
             txtNewPassword.TabIndex = 4;
-            txtNewPassword.TextChanged += txtNewPassword_TextChanged;
             // 
             // btnSave
             // 
