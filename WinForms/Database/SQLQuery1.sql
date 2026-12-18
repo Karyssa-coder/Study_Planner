@@ -41,3 +41,6 @@ SELECT * FROM Users;
 USE StudyPlannerDB;
 SELECT name AS TableName FROM sys.tables;
 SELECT name AS IndexName FROM sys.indexes WHERE name LIKE 'IX_%';
+
+USE StudyPlannerDB;
+SELECT TaskId, Name, IsCompleted FROM Tasks WHERE Category = 'Activity';

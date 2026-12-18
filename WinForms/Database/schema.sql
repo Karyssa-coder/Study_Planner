@@ -34,3 +34,5 @@ CREATE TABLE ReviewItems (
 CREATE INDEX IX_Tasks_User_Category ON Tasks(UserId, Category);
 CREATE INDEX IX_Reviews_User_Type   ON ReviewItems(UserId, Type);
 GO
+
+SELECT TaskId, Name, IsCompleted FROM Tasks WHERE Category = 'Activity';
