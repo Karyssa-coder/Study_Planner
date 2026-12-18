@@ -1,4 +1,6 @@
-namespace WinForms
+using WinForms;
+
+namespace WindowForms
 {
     internal static class Program
     {
@@ -8,10 +10,28 @@ namespace WinForms
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new LogIn());
+
+            while (true)
+            {
+                string user;
+
+                using (LogIn login = new LogIn())
+                {
+                    // Closing the login window without logging in exits the program
+                    if (login.ShowDialog() != DialogResult.OK)
+                        return;
+
+                    user = login.LoggedInUser;
+                }
+
+                // When the dashboard closes (Log Out confirmed), the loop shows the login again
+                using (StudyPlanner dashboard = new StudyPlanner(user))
+                {
+                    dashboard.ShowDialog();
+                }
+            }
         }
     }
+
 }

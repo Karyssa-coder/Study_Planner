@@ -1,6 +1,6 @@
 ﻿namespace WinForms
 {
-    partial class ProjectForms
+    partial class ProjectForm
     {
         /// <summary>
         /// Required designer variable.

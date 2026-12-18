@@ -1,24 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
+﻿using System.Data;
 using System.Text.Json;
-using System.Windows.Forms;
 using WinForms.Models;
 
 namespace WinForms
 {
-    public partial class ProjectForms : Form
+    public partial class ProjectForm : Form
     {
         private string _filePath;
         private readonly string _username;
         private bool _hasUnsavedChanges = false;
         private List<TaskItem> items = new List<TaskItem>();
-        public ProjectForms() : this("guest") { }
+        public ProjectForm() : this("guest") { }
 
-        public ProjectForms(string username)
+        public ProjectForm(string username)
         {
             InitializeComponent();
             _username = username;

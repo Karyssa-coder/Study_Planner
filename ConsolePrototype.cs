@@ -1,11 +1,11 @@
 ﻿using Study_Planner;
 using Study_Planner_DL;
 
-namespace Study_Planer
+namespace Study_Planner
 {
-    internal class Study_Planer
+    internal class ConsolePrototype
     {
-        static void Main(string[] args)
+        public static void RunPrototype(string[] args)
         {
             string a = "", b = "", c = "", d = "", e = "";
             string add = "";
@@ -584,4 +584,4 @@ namespace Study_Planer
         }
     }
 }
-    
+

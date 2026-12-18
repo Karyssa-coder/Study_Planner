@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace WinForms.Models
+﻿namespace WinForms.Models
 {
     public class TaskItem
     {

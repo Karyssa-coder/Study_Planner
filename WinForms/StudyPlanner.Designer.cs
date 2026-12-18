@@ -1,6 +1,6 @@
 ﻿namespace WinForms
 {
-    partial class Study_Planner
+    partial class StudyPlanner
     {
         /// <summary>
         /// Required designer variable.

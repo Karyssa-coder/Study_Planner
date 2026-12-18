@@ -1,23 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
-using WinForms.Models;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
+﻿using Study_Planner.WinForms;
 
 namespace WinForms
 {
-    public partial class Study_Planner : Form
+    public partial class StudyPlanner : Form
     {
         private readonly string _username;
 
         // Needed so the Visual Studio designer can open this form
-        public Study_Planner() : this("guest") { }
+        public StudyPlanner() : this("guest") { }
 
-        public Study_Planner(string username)
+        public StudyPlanner(string username)
         {
             InitializeComponent();
             _username = username;
@@ -47,6 +39,7 @@ namespace WinForms
                 form.ShowDialog(this);
             }
         }
+
 
         private void btnReviewer_Click(object sender, EventArgs e)
         {
