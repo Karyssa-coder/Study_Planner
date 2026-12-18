@@ -59,10 +59,12 @@
             lblReminder = new Label();
             label6 = new Label();
             lstNotes = new ListBox();
+            panel4 = new Panel();
             menuStrip1.SuspendLayout();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             panel3.SuspendLayout();
+            panel4.SuspendLayout();
             SuspendLayout();
             // 
             // menuStrip1
@@ -89,14 +91,14 @@
             // 
             saveToolStripMenuItem.Name = "saveToolStripMenuItem";
             saveToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.S;
-            saveToolStripMenuItem.Size = new Size(270, 34);
+            saveToolStripMenuItem.Size = new Size(227, 34);
             saveToolStripMenuItem.Text = "Save";
             saveToolStripMenuItem.Click += btnSave_Click;
             // 
             // menuExit
             // 
             menuExit.Name = "menuExit";
-            menuExit.Size = new Size(270, 34);
+            menuExit.Size = new Size(227, 34);
             menuExit.Text = "Exit";
             menuExit.Click += menuExit_Click;
             // 
@@ -320,10 +322,10 @@
             panel2.BorderStyle = BorderStyle.FixedSingle;
             panel2.Controls.Add(label5);
             panel2.Controls.Add(txtNotes);
-            panel2.Location = new Point(27, 268);
+            panel2.Location = new Point(634, 76);
             panel2.Name = "panel2";
             panel2.Padding = new Padding(10);
-            panel2.Size = new Size(573, 218);
+            panel2.Size = new Size(606, 555);
             panel2.TabIndex = 3;
             // 
             // label5
@@ -331,7 +333,7 @@
             label5.AutoSize = true;
             label5.Font = new Font("Courier New", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label5.ForeColor = Color.DarkGreen;
-            label5.Location = new Point(226, 10);
+            label5.Location = new Point(256, 10);
             label5.Name = "label5";
             label5.Size = new Size(120, 21);
             label5.TabIndex = 5;
@@ -343,7 +345,7 @@
             txtNotes.Location = new Point(12, 42);
             txtNotes.Name = "txtNotes";
             txtNotes.ScrollBars = RichTextBoxScrollBars.Vertical;
-            txtNotes.Size = new Size(546, 166);
+            txtNotes.Size = new Size(579, 498);
             txtNotes.TabIndex = 0;
             txtNotes.Text = "";
             // 
@@ -374,7 +376,7 @@
             label6.AutoSize = true;
             label6.Font = new Font("Courier New", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label6.ForeColor = Color.OliveDrab;
-            label6.Location = new Point(898, 41);
+            label6.Location = new Point(232, 8);
             label6.Name = "label6";
             label6.Size = new Size(82, 27);
             label6.TabIndex = 6;
@@ -383,11 +385,22 @@
             // lstNotes
             // 
             lstNotes.FormattingEnabled = true;
-            lstNotes.Location = new Point(625, 76);
+            lstNotes.Location = new Point(10, 44);
             lstNotes.Name = "lstNotes";
-            lstNotes.Size = new Size(618, 554);
+            lstNotes.ScrollAlwaysVisible = true;
+            lstNotes.Size = new Size(545, 154);
             lstNotes.TabIndex = 7;
             lstNotes.SelectedIndexChanged += lstNotes_SelectedIndexChanged;
+            // 
+            // panel4
+            // 
+            panel4.BorderStyle = BorderStyle.FixedSingle;
+            panel4.Controls.Add(lstNotes);
+            panel4.Controls.Add(label6);
+            panel4.Location = new Point(30, 268);
+            panel4.Name = "panel4";
+            panel4.Size = new Size(569, 212);
+            panel4.TabIndex = 8;
             // 
             // ReviewerForm
             // 
@@ -395,8 +408,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Ivory;
             ClientSize = new Size(1275, 644);
-            Controls.Add(lstNotes);
-            Controls.Add(label6);
+            Controls.Add(panel4);
             Controls.Add(panel3);
             Controls.Add(panel2);
             Controls.Add(label1);
@@ -413,6 +425,8 @@
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
             panel3.ResumeLayout(false);
+            panel4.ResumeLayout(false);
+            panel4.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -450,5 +464,6 @@
         private Label lblReminder;
         private Label label6;
         private ListBox lstNotes;
+        private Panel panel4;
     }
 }

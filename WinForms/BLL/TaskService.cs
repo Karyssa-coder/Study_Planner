@@ -75,7 +75,7 @@ namespace WinForms.BLL
             item.Note = (item.Note ?? "").Trim();
 
             if (item.Name.Length == 0)
-                throw new BusinessRuleException("Please enter a name.");
+                throw new BusinessRuleException("Please enter an input.");
             if (item.Name.Length > 100)
                 throw new BusinessRuleException("The name must be 100 characters or fewer.");
         }
