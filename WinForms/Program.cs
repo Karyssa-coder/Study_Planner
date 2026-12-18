@@ -1,6 +1,7 @@
+using Microsoft.VisualBasic.ApplicationServices;
 using WinForms;
 
-namespace WindowForms
+namespace Study_Planner.WinForms
 {
     internal static class Program
     {
@@ -11,7 +12,6 @@ namespace WindowForms
         static void Main()
         {
             ApplicationConfiguration.Initialize();
-
             while (true)
             {
                 string user;
@@ -25,6 +25,8 @@ namespace WindowForms
                     user = login.LoggedInUser;
                 }
 
+
+
                 // When the dashboard closes (Log Out confirmed), the loop shows the login again
                 using (StudyPlanner dashboard = new StudyPlanner(user))
                 {
@@ -33,5 +35,4 @@ namespace WindowForms
             }
         }
     }
-
 }

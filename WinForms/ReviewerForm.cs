@@ -8,6 +8,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using WinForms.Models;
 
 namespace Study_Planner.WinForms
 {

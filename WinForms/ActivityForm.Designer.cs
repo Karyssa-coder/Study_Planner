@@ -1,4 +1,4 @@
-﻿namespace WinForms
+﻿namespace Study_Planner.WinForms
 {
     partial class ActivityForm
     {
