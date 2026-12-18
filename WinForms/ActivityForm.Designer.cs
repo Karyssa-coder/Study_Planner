@@ -106,14 +106,14 @@
             // 
             menuSave.Name = "menuSave";
             menuSave.ShortcutKeys = Keys.Control | Keys.S;
-            menuSave.Size = new Size(270, 34);
+            menuSave.Size = new Size(227, 34);
             menuSave.Text = "Save";
             menuSave.Click += btnSave_Click;
             // 
             // menuExit
             // 
             menuExit.Name = "menuExit";
-            menuExit.Size = new Size(270, 34);
+            menuExit.Size = new Size(227, 34);
             menuExit.Text = "Exit";
             menuExit.Click += menuExit_Click;
             // 
@@ -127,21 +127,21 @@
             // menuAdd
             // 
             menuAdd.Name = "menuAdd";
-            menuAdd.Size = new Size(270, 34);
+            menuAdd.Size = new Size(174, 34);
             menuAdd.Text = "Add";
             menuAdd.Click += btnAdd_Click;
             // 
             // menuEdit
             // 
             menuEdit.Name = "menuEdit";
-            menuEdit.Size = new Size(270, 34);
+            menuEdit.Size = new Size(174, 34);
             menuEdit.Text = "Edit";
             menuEdit.Click += btnEdit_Click;
             // 
             // menuDelete
             // 
             menuDelete.Name = "menuDelete";
-            menuDelete.Size = new Size(270, 34);
+            menuDelete.Size = new Size(174, 34);
             menuDelete.Text = "Delete";
             menuDelete.Click += btnDelete_Click;
             // 
@@ -439,9 +439,9 @@
             dataGridView1.RowHeadersWidth = 62;
             dataGridView1.Size = new Size(1275, 367);
             dataGridView1.TabIndex = 11;
-            dataGridView1.CellValueChanged += dataGridView1_CellValueChanged;
-            dataGridView1.CellValueChanged += dataGridView1_CellValueChanged;
             dataGridView1.CellClick += dataGridView1_CellClick;
+            dataGridView1.CellValueChanged += dataGridView1_CellValueChanged;
+            dataGridView1.CurrentCellDirtyStateChanged += dataGridView1_CurrentCellDirtyStateChanged;
             // 
             // Column1
             // 

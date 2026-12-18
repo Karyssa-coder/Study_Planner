@@ -1,4 +1,4 @@
-﻿namespace Study_Planner.WinForms
+﻿namespace WinForms
 {
     partial class ProjectForm
     {
@@ -31,8 +31,6 @@
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             menuStrip1 = new MenuStrip();
             fileToolStripMenuItem = new ToolStripMenuItem();
-            menuNew = new ToolStripMenuItem();
-            menuOpen = new ToolStripMenuItem();
             menuSave = new ToolStripMenuItem();
             menuExit = new ToolStripMenuItem();
             editToolStripMenuItem = new ToolStripMenuItem();
@@ -99,26 +97,10 @@
             // 
             // fileToolStripMenuItem
             // 
-            fileToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { menuNew, menuOpen, menuSave, menuExit });
+            fileToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { menuSave, menuExit });
             fileToolStripMenuItem.Name = "fileToolStripMenuItem";
             fileToolStripMenuItem.Size = new Size(69, 24);
             fileToolStripMenuItem.Text = "File";
-            // 
-            // menuNew
-            // 
-            menuNew.Name = "menuNew";
-            menuNew.ShortcutKeys = Keys.Control | Keys.N;
-            menuNew.Size = new Size(227, 34);
-            menuNew.Text = "New";
-            menuNew.Click += menuNew_Click;
-            // 
-            // menuOpen
-            // 
-            menuOpen.Name = "menuOpen";
-            menuOpen.ShortcutKeys = Keys.Control | Keys.O;
-            menuOpen.Size = new Size(227, 34);
-            menuOpen.Text = "Open";
-            menuOpen.Click += menuOpen_Click;
             // 
             // menuSave
             // 
@@ -369,7 +351,6 @@
             lblDue.Size = new Size(339, 84);
             lblDue.TabIndex = 7;
             lblDue.Text = "Due:";
-            lblDue.Click += lblDue_Click;
             // 
             // statusStrip1
             // 
@@ -457,10 +438,9 @@
             dataGridView1.RowHeadersWidth = 62;
             dataGridView1.Size = new Size(1275, 367);
             dataGridView1.TabIndex = 11;
-            dataGridView1.CellContentClick += dataGridView1_CellClick;
+            dataGridView1.CellClick += dataGridView1_CellClick;
             dataGridView1.CellValueChanged += dataGridView1_CellValueChanged;
             dataGridView1.CurrentCellDirtyStateChanged += dataGridView1_CurrentCellDirtyStateChanged;
-            dataGridView1.DoubleClick += dataGridView1_DoubleClick;
             // 
             // Column1
             // 
@@ -568,7 +548,6 @@
             Name = "ProjectForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Project Form";
-            FormClosing += ProjectForm_FormClosing;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
             panel1.ResumeLayout(false);
@@ -588,14 +567,12 @@
 
         private MenuStrip menuStrip1;
         private ToolStripMenuItem fileToolStripMenuItem;
-        private ToolStripMenuItem menuNew;
         private ToolStripMenuItem editToolStripMenuItem;
         private ToolStripMenuItem menuAdd;
         private ToolStripMenuItem menuEdit;
         private ToolStripMenuItem menuDelete;
         private ToolStripMenuItem helpToolStripMenuItem;
         private ToolStripMenuItem menuAbout;
-        private ToolStripMenuItem menuOpen;
         private ToolStripMenuItem saveToolStripMenuItem;
         private ToolStripMenuItem menuExit;
         private Label label1;

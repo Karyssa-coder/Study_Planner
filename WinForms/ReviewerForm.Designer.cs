@@ -1,4 +1,4 @@
-﻿namespace Study_Planner.WinForms
+﻿namespace WinForms
 {
     partial class ReviewerForm
     {
@@ -30,8 +30,6 @@
         {
             menuStrip1 = new MenuStrip();
             fileToolStripMenuItem = new ToolStripMenuItem();
-            menuNew = new ToolStripMenuItem();
-            menuOpen = new ToolStripMenuItem();
             saveToolStripMenuItem = new ToolStripMenuItem();
             menuExit = new ToolStripMenuItem();
             editToolStripMenuItem = new ToolStripMenuItem();
@@ -81,27 +79,11 @@
             // 
             // fileToolStripMenuItem
             // 
-            fileToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { menuNew, menuOpen, saveToolStripMenuItem, menuExit });
+            fileToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { saveToolStripMenuItem, menuExit });
             fileToolStripMenuItem.Name = "fileToolStripMenuItem";
             fileToolStripMenuItem.Size = new Size(69, 24);
             fileToolStripMenuItem.Text = "File";
             fileToolStripMenuItem.TextDirection = ToolStripTextDirection.Horizontal;
-            // 
-            // menuNew
-            // 
-            menuNew.Name = "menuNew";
-            menuNew.ShortcutKeys = Keys.Control | Keys.N;
-            menuNew.Size = new Size(270, 34);
-            menuNew.Text = "New";
-            menuNew.Click += menuNew_Click;
-            // 
-            // menuOpen
-            // 
-            menuOpen.Name = "menuOpen";
-            menuOpen.ShortcutKeys = Keys.Control | Keys.O;
-            menuOpen.Size = new Size(270, 34);
-            menuOpen.Text = "Open";
-            menuOpen.Click += menuOpen_Click;
             // 
             // saveToolStripMenuItem
             // 
@@ -156,7 +138,7 @@
             // menuAbout
             // 
             menuAbout.Name = "menuAbout";
-            menuAbout.Size = new Size(270, 34);
+            menuAbout.Size = new Size(163, 34);
             menuAbout.Text = "About";
             menuAbout.Click += menuAbout_Click;
             // 
@@ -424,7 +406,6 @@
             Name = "ReviewerForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "ReviewerForm";
-            FormClosing += ReviewerForm_FormClosing;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
             panel1.ResumeLayout(false);
@@ -440,8 +421,6 @@
 
         private MenuStrip menuStrip1;
         private ToolStripMenuItem fileToolStripMenuItem;
-        private ToolStripMenuItem menuNew;
-        private ToolStripMenuItem menuOpen;
         private ToolStripMenuItem saveToolStripMenuItem;
         private ToolStripMenuItem menuExit;
         private ToolStripMenuItem editToolStripMenuItem;

@@ -1,66 +1,81 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Text.Json;
 using System.Windows.Forms;
+using Microsoft.Data.SqlClient;
+using WinForms.BLL;
 using WinForms.Models;
 
-namespace Study_Planner.WinForms
+namespace WinForms
 {
     public partial class ProjectForm : Form
     {
-        private string _filePath;
-        private readonly string _username;
-        private bool _hasUnsavedChanges = false;
-        private List<TaskItem> items = new List<TaskItem>();
-        public ProjectForm() : this("guest") { }
+        private const string Category = "Project";
+        private TaskService _service;
 
-        public ProjectForm(string username)
+        // Needed so the Visual Studio designer can open this form
+        public ProjectForm()
         {
             InitializeComponent();
-            _username = username;
-            _filePath = Path.Combine(AppContext.BaseDirectory, "projects_" + username + ".json");
+        }
 
-            LoadFromJson();
+        public ProjectForm(string username) : this()
+        {
+            _service = new TaskService(username);
             RefreshGrid();
         }
 
+        // ---------- Helpers ----------
 
-        // ---------- JSON file handling ----------
+        private TaskItem SelectedItem => dataGridView1.CurrentRow?.Tag as TaskItem;
 
-        private void LoadFromJson()
+        // Shows rule errors and database errors as messages instead of crashing
+        private void Run(Action action)
         {
-            if (!File.Exists(_filePath))
-                return;
-
-            string json = File.ReadAllText(_filePath);
-            items = JsonSerializer.Deserialize<List<TaskItem>>(json) ?? new List<TaskItem>();
+            try
+            {
+                action();
+            }
+            catch (BusinessRuleException ex)
+            {
+                MessageBox.Show(ex.Message, "Check your input", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Database error: " + ex.Message, "Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
-        private void SaveToJson()
+        private void RefreshGrid()
         {
-            var options = new JsonSerializerOptions { WriteIndented = true };
-            string json = JsonSerializer.Serialize(items, options);
-            File.WriteAllText(_filePath, json);
+            string search = txtSearch.Text.Trim();
+            dataGridView1.Rows.Clear();
+
+            int number = 1;
+            foreach (TaskItem item in _service.GetAll(Category))
+            {
+                if (search.Length > 0 && !item.Name.Contains(search, StringComparison.OrdinalIgnoreCase))
+                    continue;
+
+                int row = dataGridView1.Rows.Add(
+                    number++, item.Name, item.Subject, item.Deadline.ToShortDateString(), item.IsCompleted);
+                dataGridView1.Rows[row].Tag = item;
+            }
+
+            UpdateSummary();
+            UpdateNearestDeadline();
         }
 
-
-
-
-
-        // ---------- Grid and summary ----------
-
+        private void UpdateSummary()
+        {
+            TaskSummary s = _service.GetSummary(Category);
+            lblCompleted.Text = "Completed: " + s.Completed;
+            lblPending.Text = "Pending: " + s.Pending;
+            lblMissed.Text = "Missed: " + s.Missed;
+            lblTotal.Text = "Total Items: " + s.Total;
+        }
 
         private void UpdateNearestDeadline()
         {
-            // Nearest pending project whose deadline is today or later
-            TaskItem next = items
-                .Where(i => !i.IsCompleted && i.Deadline.Date >= DateTime.Today)
-                .OrderBy(i => i.Deadline)
-                .FirstOrDefault();
+            TaskItem next = _service.GetNearestPending(Category);
 
             if (next == null)
             {
@@ -70,252 +85,103 @@ namespace Study_Planner.WinForms
             }
 
             int daysLeft = (next.Deadline.Date - DateTime.Today).Days;
-            string when;
-
-            if (daysLeft == 0)
-                when = "Today";
-            else if (daysLeft == 1)
-                when = "Tomorrow";
-            else
-                when = "in " + daysLeft + " days";
-
-            // Shorten long names so they fit in the panel
+            string when = daysLeft == 0 ? "Today" : daysLeft == 1 ? "Tomorrow" : "in " + daysLeft + " days";
             string name = next.Name.Length > 20 ? next.Name.Substring(0, 20) + "..." : next.Name;
-            string subject = next.Subject.Length > 20 ? next.Subject.Substring(0, 20) + "..." : next.Subject;
+            lblDue.Text = "Due: " + next.Deadline.ToString("dd/MM/yyyy") + " (" + when + ")\n" + name;
 
-            lblDue.Text = "Due: " + next.Deadline.ToString("dd/MM/yyyy") + " (" + when + ")\n" + name + ", " + subject;
-
-            // Show the note, or a dash if there isn't one
-            string note = string.IsNullOrWhiteSpace(next.Note) ? "-" : next.Note.Trim();
-
-            // Shorten long notes so they fit in the panel
+            string note = string.IsNullOrWhiteSpace(next.Note) ? "-" : next.Note;
             if (note.Length > 80)
                 note = note.Substring(0, 80) + "...";
-
             lblNote.Text = "Note:\n" + note;
-        }
-
-        private void RefreshGrid()
-        {
-            string search = txtSearch.Text.Trim();
-
-            dataGridView1.Rows.Clear();
-
-            int number = 1;
-
-            foreach (TaskItem item in items)
-            {
-                if (search != "" && !item.Name.Contains(search, StringComparison.OrdinalIgnoreCase))
-                    continue;
-
-                int rowIndex = dataGridView1.Rows.Add(
-                    number,
-                    item.Name,
-                    item.Subject,
-                    item.Deadline.ToShortDateString(),
-                    item.IsCompleted);
-
-                dataGridView1.Rows[rowIndex].Tag = item;
-                number++;
-            }
-
-            UpdateSummary();
-            UpdateNearestDeadline();
-        }
-
-        private void UpdateSummary()
-        {
-            int completed = items.Count(i => i.IsCompleted);
-            int missed = items.Count(i => !i.IsCompleted && i.Deadline.Date < DateTime.Today);
-            int pending = items.Count(i => !i.IsCompleted && i.Deadline.Date >= DateTime.Today);
-
-            lblCompleted.Text = "Completed: " + completed;
-            lblPending.Text = "Pending: " + pending;
-            lblMissed.Text = "Missed: " + missed;
-            lblTotal.Text = "Total Items: " + items.Count;
         }
 
         private void ClearInputs()
         {
             txtProject.Clear();
             txtSubject.Clear();
-            dtpDeadline.Value = DateTime.Today;
             txtNote.Clear();
+            dtpDeadline.Value = DateTime.Today;
         }
 
-        private bool ConfirmDiscardChanges()
-        {
-            if (!_hasUnsavedChanges)
-                return true;
-
-            DialogResult answer = MessageBox.Show(
-                "You have unsaved changes. Save before continuing?",
-                "Unsaved Changes",
-                MessageBoxButtons.YesNoCancel,
-                MessageBoxIcon.Question);
-
-            if (answer == DialogResult.Yes)
-            {
-                SaveToJson();
-                _hasUnsavedChanges = false;
-                return true;
-            }
-
-            if (answer == DialogResult.No)
-            {
-                _hasUnsavedChanges = false;
-                return true;
-            }
-
-            return false; // Cancel: stay where you are
-        }
-
-
-
-
-
-
-
-
-
-
-        // ---------- Buttons & Menu ----------
+        // ---------- Buttons ----------
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtProject.Text))
+            Run(() =>
             {
-                MessageBox.Show("Please enter a project name.");
-                return;
-            }
-
-            items.Add(new TaskItem
-            {
-                Name = txtProject.Text.Trim(),
-                Subject = txtSubject.Text.Trim(),
-                Deadline = dtpDeadline.Value.Date,
-                IsCompleted = false,
-                Note = txtNote.Text.Trim()
+                _service.Add(Category, new TaskItem
+                {
+                    Name = txtProject.Text,
+                    Subject = txtSubject.Text,
+                    Deadline = dtpDeadline.Value.Date,
+                    Note = txtNote.Text
+                });
+                ClearInputs();
+                RefreshGrid();
             });
-
-            _hasUnsavedChanges = true;
-            ClearInputs();
-            RefreshGrid();
         }
 
         private void btnEdit_Click(object sender, EventArgs e)
         {
-            TaskItem item = dataGridView1.CurrentRow?.Tag as TaskItem;
-
+            TaskItem item = SelectedItem;
             if (item == null)
             {
-                MessageBox.Show("Select a project in the list first.");
+                MessageBox.Show("Select an activity in the list first.");
                 return;
             }
 
-            if (string.IsNullOrWhiteSpace(txtProject.Text))
+            Run(() =>
             {
-                MessageBox.Show("The project name cannot be empty.");
-                return;
-            }
+                item.Name = txtProject.Text;
+                item.Subject = txtSubject.Text;
+                item.Deadline = dtpDeadline.Value.Date;
+                item.Note = txtNote.Text;
 
-            item.Name = txtProject.Text.Trim();
-            item.Subject = txtSubject.Text.Trim();
-            item.Deadline = dtpDeadline.Value.Date;
-            item.Note = txtNote.Text.Trim();
-
-            _hasUnsavedChanges = true;
-            ClearInputs();
-            RefreshGrid();
+                _service.Update(Category, item);
+                ClearInputs();
+                RefreshGrid();
+            });
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
-            TaskItem item = dataGridView1.CurrentRow?.Tag as TaskItem;
-
+            TaskItem item = SelectedItem;
             if (item == null)
             {
-                MessageBox.Show("Select a project in the list first.");
+                MessageBox.Show("Select an activity in the list first.");
                 return;
             }
 
             DialogResult answer = MessageBox.Show(
-                "Delete \"" + item.Name + "\"?",
-                "Confirm Delete",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
+                "Delete \"" + item.Name + "\"?", "Confirm Delete",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (answer != DialogResult.Yes)
+                return;
 
-            if (answer == DialogResult.Yes)
+            Run(() =>
             {
-                items.Remove(item);
-                _hasUnsavedChanges = true;
+                _service.Delete(Category, item.Id);
                 ClearInputs();
                 RefreshGrid();
-            }
+            });
         }
 
+        // Changes are saved as they happen, so Save only confirms that
         private void btnSave_Click(object sender, EventArgs e)
         {
-            SaveToJson();
-            _hasUnsavedChanges = false;
-            MessageBox.Show("Projects saved.");
-
+            MessageBox.Show("All changes are already saved to the database.");
         }
 
+        // ---------- Menu ----------
 
-
-        private void menuNew_Click(object sender, EventArgs e)
+        private void menuSave_Click(object sender, EventArgs e)
         {
-            if (!ConfirmDiscardChanges())
-                return;
-
-            // A new file gets a timestamp, so it never overwrites an older one
-            items = new List<TaskItem>();
-            _filePath = Path.Combine(AppContext.BaseDirectory,
-                "projects_" + _username + "_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".json");
-
-            _hasUnsavedChanges = false;
-            txtSearch.Clear();
-            ClearInputs();
-            RefreshGrid();
-        }
-
-        private void menuOpen_Click(object sender, EventArgs e)
-        {
-            if (!ConfirmDiscardChanges())
-                return;
-
-            using (OpenFileDialog dialog = new OpenFileDialog())
-            {
-                dialog.InitialDirectory = AppContext.BaseDirectory;
-                dialog.Filter = "Project files (*.json)|*.json";
-                dialog.Title = "Open a project file";
-
-                if (dialog.ShowDialog(this) != DialogResult.OK)
-                    return;
-
-                _filePath = dialog.FileName;
-            }
-
-            try
-            {
-                LoadFromJson();
-            }
-            catch (JsonException)
-            {
-                MessageBox.Show("That file could not be read. It may be damaged or not a project file.");
-                return;
-            }
-
-            _hasUnsavedChanges = false;
-            txtSearch.Clear();
-            ClearInputs();
-            RefreshGrid();
+            btnSave_Click(sender, e);
         }
 
         private void menuExit_Click(object sender, EventArgs e)
         {
-            Close(); // FormClosing asks about unsaved changes
+            Close();
         }
 
         private void menuAbout_Click(object sender, EventArgs e)
@@ -324,29 +190,20 @@ namespace Study_Planner.WinForms
                 "Study Planner\n" +
                 "Version 1.0\n\n" +
                 "Keep track of your activities, projects, assignments, and reviewers in one place.\n\n" +
-                "Developed by: Cellar, Karys\n" +
+                "Developed by: Karys Cellar\n" +
                 "Made with C# and Windows Forms.",
                 "About Study Planner",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
         }
 
-
-
-
-
-
-
         // ---------- Grid and search events ----------
 
-        // Clicking a row copies its values into the text boxes, so you can edit them
         private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0)
                 return;
-
-            TaskItem item = dataGridView1.Rows[e.RowIndex].Tag as TaskItem;
-            if (item == null)
+            if (dataGridView1.Rows[e.RowIndex].Tag is not TaskItem item)
                 return;
 
             txtProject.Text = item.Name;
@@ -355,36 +212,27 @@ namespace Study_Planner.WinForms
             txtNote.Text = item.Note;
         }
 
-        // Clicking the checkbox in the Status column marks the project done or not done
+        // Fires after the checkbox in colStatus changes
+        private void dataGridView1_CellValueChanged(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0)
+                return;
+            if (dataGridView1.Columns[e.ColumnIndex].Name != "colStatus")
+                return;
+            if (dataGridView1.Rows[e.RowIndex].Tag is not TaskItem item)
+                return;
+
+            bool completed = Convert.ToBoolean(dataGridView1.Rows[e.RowIndex].Cells[e.ColumnIndex].Value);
+            Run(() =>
+            {
+                _service.SetCompleted(Category, item.Id, completed);
+                RefreshGrid();
+            });
+        }
+
         private void txtSearch_TextChanged(object sender, EventArgs e)
         {
             RefreshGrid();
-        }
-
-        private void ProjectForm_FormClosing(object sender, FormClosingEventArgs e)
-        {
-            if (!_hasUnsavedChanges)
-                return; // Nothing changed, so close normally
-
-            DialogResult answer = MessageBox.Show(
-                "You have unsaved changes. Do you want to save before leaving?",
-                "Save Changes",
-                MessageBoxButtons.YesNoCancel,
-                MessageBoxIcon.Question);
-
-            if (answer == DialogResult.Yes)
-            {
-                SaveToJson();
-                _hasUnsavedChanges = false;
-            }
-            else if (answer == DialogResult.No)
-            {
-                _hasUnsavedChanges = false; // Discard changes and close
-            }
-            else
-            {
-                e.Cancel = true; // Cancel: stay on the form
-            }
         }
 
         private void dataGridView1_CurrentCellDirtyStateChanged(object sender, EventArgs e)
@@ -392,44 +240,5 @@ namespace Study_Planner.WinForms
             if (dataGridView1.IsCurrentCellDirty)
                 dataGridView1.CommitEdit(DataGridViewDataErrorContexts.Commit);
         }
-
-        private void dataGridView1_CellValueChanged(object sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex < 0)
-                return;
-
-            if (dataGridView1.Columns[e.ColumnIndex].Name != "colStatus")
-                return;
-
-            TaskItem item = dataGridView1.Rows[e.RowIndex].Tag as TaskItem;
-            if (item == null)
-                return;
-
-            item.IsCompleted = Convert.ToBoolean(dataGridView1.Rows[e.RowIndex].Cells[e.ColumnIndex].Value);
-            _hasUnsavedChanges = true;
-
-            UpdateSummary();
-            UpdateNearestDeadline();
-        }
-
-
-
-
-
-
-
-        //===================== EMPTY HANDLER =======================
-        private void lblDue_Click(object sender, EventArgs e)
-        {
-
-        }
-        private void dataGridView1_DoubleClick(object sender, EventArgs e)
-        {
-
-        }
-
-
-
-
     }
 }

@@ -1,4 +1,4 @@
-﻿namespace Study_Planner.WinForms
+﻿namespace WinForms
 {
     partial class StudyPlanner
     {

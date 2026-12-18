@@ -1,4 +1,4 @@
-﻿namespace Study_Planner.WinForms
+﻿namespace WinForms
 {
     partial class AssignmentForm
     {
@@ -107,18 +107,12 @@
             // menuNew
             // 
             menuNew.Name = "menuNew";
-            menuNew.ShortcutKeys = Keys.Control | Keys.N;
             menuNew.Size = new Size(227, 34);
-            menuNew.Text = "New";
-            menuNew.Click += menuNew_Click;
             // 
             // menuOpen
             // 
             menuOpen.Name = "menuOpen";
-            menuOpen.ShortcutKeys = Keys.Control | Keys.O;
             menuOpen.Size = new Size(227, 34);
-            menuOpen.Text = "Open";
-            menuOpen.Click += menuOpen_Click;
             // 
             // menuSave
             // 
@@ -368,7 +362,6 @@
             lblDue.Size = new Size(339, 84);
             lblDue.TabIndex = 7;
             lblDue.Text = "Due:";
-            lblDue.Click += lblDue_Click;
             // 
             // statusStrip1
             // 
@@ -456,10 +449,10 @@
             dataGridView1.RowHeadersWidth = 62;
             dataGridView1.Size = new Size(1275, 367);
             dataGridView1.TabIndex = 11;
+            dataGridView1.CellClick += dataGridView1_CellClick;
             dataGridView1.CellContentClick += dataGridView1_CellClick;
             dataGridView1.CellValueChanged += dataGridView1_CellValueChanged;
             dataGridView1.CurrentCellDirtyStateChanged += dataGridView1_CurrentCellDirtyStateChanged;
-            dataGridView1.DoubleClick += dataGridView1_DoubleClick;
             // 
             // Column1
             // 
@@ -567,7 +560,6 @@
             Name = "AssignmentForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Assignment Form";
-            FormClosing += AssignmentForm_FormClosing;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
             panel1.ResumeLayout(false);
